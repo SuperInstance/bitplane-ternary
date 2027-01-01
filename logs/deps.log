@@ -1,0 +1,3 @@
+bitplane-ternary v0.1.0 (/home/proart/projects/tripartite-lfm/breakthroughs/rnd/bitplane-ternary)
+[dev-dependencies]
+└── ternary-engine-q32 v0.1.0

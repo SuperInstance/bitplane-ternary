@@ -1,0 +1,40 @@
+{
+  "_note": "Fixed seeds for every randomized sweep in this crate. Recorded before the first measurement run, per the algebraic-AI program house rule (fixed seeds recorded in seeds.json).",
+  "date": "2026-12-30",
+  "crate": "bitplane-ternary 0.1.0",
+  "seeds": {
+    "differential_100k": {
+      "value": "0xB175EED001234567",
+      "generator": "xorshift64 (same generator as the published crate's test Rng)",
+      "use": "tests/parity.rs :: random_differential_100k_pairs",
+      "cases": 100000
+    },
+    "order_independence": {
+      "value": "0x011DE7EE5EED0001",
+      "generator": "xorshift64",
+      "use": "tests/props.rs :: order_independence_of_the_accumulation",
+      "cases": 600,
+      "permutations_per_case": 8
+    },
+    "accumulator_mod_2_64": {
+      "value": "0xACC0000000000001",
+      "generator": "xorshift64",
+      "use": "tests/props.rs :: accumulator_is_mod_2_64",
+      "checks": "200000 edge/random + 8000 wrapping-regime permutations"
+    },
+    "identity_and_invariants": {
+      "value": "0x1D3E000000000001",
+      "generator": "xorshift64",
+      "use": "tests/props.rs :: masked_dot_identity_holds, disjointness_invariant_is_enforced, packed_round_trip_is_identity, reserved_code_paths_agree_with_the_published_crate"
+    },
+    "published_crate_mirrors": {
+      "value": "the published crate's own seeds, mirrored verbatim",
+      "use": "tests/parity.rs :: published_31_test_data_coverage",
+      "seeds": ["0xDE03", "0x12345", "0", "0xFFFFFFFF", "0x6A6", "0x9A7", "0x4E17", "0xADD5", "0x4D554C00", "0xFACC", "0x0BAD"]
+    },
+    "bench_data": {
+      "value": "tile seed 0xDE04, xs = splitmix32(0xE000 + i) (the published crate's own matvec golden inputs)",
+      "use": "examples/bench_matvec.rs"
+    }
+  }
+}

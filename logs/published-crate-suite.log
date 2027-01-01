@@ -1,0 +1,80 @@
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running unittests src/lib.rs (/home/proart/pub49/target/release/deps/ternary_engine-67b73c72f5cfbf7a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/golden.rs (/home/proart/pub49/target/release/deps/golden-64638690bacaaa78)
+
+running 5 tests
+test fnv1a128_gridclaw_wire_delta_slot_reference ... ok
+test fnv1a128_standard_vectors ... ok
+test golden_slot_field_layout_is_canonical ... ok
+test fnv1a128_receipt_matches_de03 ... ok
+test golden_slot_matches_de03_byte_for_byte ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/golden_files.rs (/home/proart/pub49/target/release/deps/golden_files-e105774d5dd45c28)
+
+running 3 tests
+test de03_slot_file_matches_recompute ... ok
+test matvec_file_matches_recompute_and_digest ... ok
+test mlp_file_matches_recompute_and_digest ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/gru.rs (/home/proart/pub49/target/release/deps/gru-55a1db5189c174f6)
+
+running 2 tests
+test gru_is_deterministic_and_stable ... ok
+test zero_weight_gru_halves_hidden_state_exactly ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lin.rs (/home/proart/pub49/target/release/deps/lin-a39404f5e26f7f71)
+
+running 9 tests
+test gen_q8_is_deterministic_and_in_half_range ... ok
+test linear_forward_relu_matches_reference ... ok
+test linear_forward_matches_i128_reference ... ok
+test relu_is_exact ... ok
+test requant_rounds_half_away_from_zero_and_saturates ... ok
+test sigmoid_is_monotone_symmetric_and_bounded ... ok
+test tanh_is_odd_and_bounded ... ok
+test sigmoid_max_error_bounded_vs_f64 ... ok
+test requant_matches_i128_reference ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/q32.rs (/home/proart/pub49/target/release/deps/q32-91fdb8bf2fa21c2d)
+
+running 6 tests
+test add_sub_frac_match_u64_oracle ... ok
+test constants_have_documented_values ... ok
+test ordering_and_sign ... ok
+test mul_frac_matches_oracle ... ok
+test wrapping_add_sub_neg_are_limb_two_complement ... ok
+test mul_matches_i128_oracle ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ternary.rs (/home/proart/pub49/target/release/deps/ternary-7ec1b24c1a257e7e)
+
+running 6 tests
+test mag_word_counts_nonzero_trits ... ok
+test code_to_weight_is_canonical ... ok
+test matvec_matches_i64_oracle ... ok
+test matvec_is_deterministic_and_alpha_scales ... ok
+test tile_word_is_deterministic_and_never_emits_reserved_code ... ok
+test project_matches_u64_oracle_across_tiles_and_steps ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ternary_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

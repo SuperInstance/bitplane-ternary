@@ -1,0 +1,49 @@
+   Compiling bitplane-ternary v0.1.0 (/home/proart/projects/tripartite-lfm/breakthroughs/rnd/bitplane-ternary)
+    Finished `release` profile [optimized] target(s) in 5.10s
+     Running unittests src/lib.rs (target/release/deps/bitplane_ternary-596d3d136fe2e642)
+
+running 4 tests
+test encode::tests::strict_decode_reports_the_first_reserved_trit ... ok
+test swar::tests::masked_dot_matches_the_documented_identity ... ok
+test swar::tests::the_exact_accumulator_refuses_to_wrap ... ok
+test encode::tests::swar_word_masks_match_the_naive_reading ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parity.rs (target/release/deps/parity-b43f03b9d7f0cc97)
+
+running 6 tests
+test golden_delta_slot_file_is_bit_identical ... ok
+test golden_delta_slot_is_bit_identical ... ok
+test golden_matvec_file_is_bit_identical ... ok
+test reserved_code_semantics_are_pinned ... ok
+test published_31_test_data_coverage ... ok
+differential: 100000 random pairs
+test random_differential_100k_pairs ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/props.rs (target/release/deps/props-aa2a563e1a35b247)
+
+running 6 tests
+disjointness invariant: 64000 mutations
+test disjointness_invariant_is_enforced ... ok
+accumulator mod 2^64 lemma: 208090 checks
+test accumulator_is_mod_2_64 ... ok
+reserved-code paths: 20000 cases
+test reserved_code_paths_agree_with_the_published_crate ... ok
+order independence: 600 cases, 4800 permutations
+test order_independence_of_the_accumulation ... ok
+packed round trip: 20000 cases
+test packed_round_trip_is_identity ... ok
+signed-popcount identity: 20000 cases
+test masked_dot_identity_holds ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests bitplane_ternary
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,17 @@
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running `target/release/examples/bench_matvec`
+# bitplane-ternary matvec throughput
+# widths in trits; ns per matvec; ratio = published_ns / bitplane_ns (>1 = bitplane faster)
+
+| trits | published_ns | bitplane_ns | lane_ns | ratio_sw | ratio_lane | decode_ns | e2e_ns | ratio_e2e | packed_B | bitplane_B | dense_f32_B |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 32 | 14.7 | 9.1 | 26.1 | 1.613 | 0.564 | 12.5 | 24.3 | 0.607 | 8 | 16 | 128 |
+| 64 | 29.6 | 13.8 | 52.3 | 2.136 | 0.565 | 18.3 | 35.2 | 0.840 | 16 | 16 | 256 |
+| 256 | 114.8 | 58.0 | 206.6 | 1.980 | 0.555 | 58.8 | 114.0 | 1.007 | 64 | 64 | 1024 |
+| 1024 | 457.6 | 218.9 | 831.7 | 2.091 | 0.550 | 214.3 | 429.8 | 1.065 | 256 | 256 | 4096 |
+
+# memory: both representations store 2 bits per trit (0.25 B/trit);
+# a dense f32 / Q32.32 activation vector costs 4 B per trit, i.e. 16x more.
+# the information-theoretic floor for a trit is log2(3) = 1.585 bits, so the
+# 2-bit encodings (published packed words AND this dual bitplane) sit 26%
+# above that floor -- the dual bitplane buys access pattern, not density.
