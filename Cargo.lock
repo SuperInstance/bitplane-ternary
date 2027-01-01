@@ -4,9 +4,10 @@ version = 3
 
 [[package]]
 name = "bitplane-ternary"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
- "ternary-engine-q32",
+ "ternary-engine-q32 0.1.0",
+ "ternary-engine-q32 0.2.0",
 ]
 
 [[package]]
@@ -14,3 +15,9 @@ name = "ternary-engine-q32"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "81ace589bce57af06686f1f50e36e07b267a3c55d19a3f306b0190f1025944ac"
+
+[[package]]
+name = "ternary-engine-q32"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fbc5bcf4bdbf5a2fc52beae1a9d42c789215bb68d583ed9fb0f55dd5f13f8753"

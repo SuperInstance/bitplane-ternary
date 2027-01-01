@@ -1,9 +1,32 @@
+# RESULTS — bitplane-ternary
+
+## Publication status (2027-01-01)
+
+`bitplane-ternary` 0.1.0 is live on crates.io [verified-by-fetch,
+2027-01-01T01:40:08Z]: checksum
+`49d19853aceeb161f96b7abd15009ee7ff408e8e0ca6f03df8f79c7b9aa495e7`,
+published 2027-01-01T00:10:41Z, not yanked. crates.io lists one version,
+0.1.0. The 0.1.1 probe returned 404. This tree is the 0.1.1 candidate.
+This lane does not publish it.
+
+The spike sentences below that say `publish = false` are the 2026-12-30
+record. They are publication-stale. The
+honest negatives from that spike stay: branchless control 0.54-0.57x,
+the density claim correction, and one-shot decode+matvec 0.62-1.08x.
+Those figures were not re-measured in this pass.
+
+The 0.1.1 re-gate is section 9.
+
+---
+
 # RESULTS — bitplane-ternary v0.1.0 (spike P0.1)
 
 Date: 2026-12-30 AKST. Lane: algebraic-AI program, spike **P0.1**
 (`.research-cache/algebraic-ai/PROGRAM-QWEN.md` section 5). Scope lived
-entirely under `breakthroughs/rnd/bitplane-ternary/`; `publish = false`; no
-git remotes; no `/tmp` usage (the published crate was unpacked under
+entirely under `breakthroughs/rnd/bitplane-ternary/`. At that date the
+spike manifest said `publish = false` and the crate had no git remotes.
+That publication sentence is the spike record, not the current crates.io
+status. No `/tmp` usage (the published crate was unpacked under
 `/home/proart/pub49/`, outside the deliverable).
 
 Machine: AMD Ryzen AI 9 HX 370 (24 threads), WSL2, `rustc 1.99.1`, MSRV
@@ -36,7 +59,7 @@ Evidence labels follow `docs/VERIFY.md`: `[proved]` / `[measured]` /
 
 ```text
 breakthroughs/rnd/bitplane-ternary/
-  Cargo.toml            zero runtime deps; dev-dep ternary-engine-q32 = "0.1.0"; publish = false; edition 2021; rust-version 1.70
+  Cargo.toml            zero runtime deps; dev-dep ternary-engine-q32 = "0.1.0"; publish = false at spike time (0.1.0 is now live; see publication status); edition 2021; rust-version 1.70
   Cargo.lock            pins ternary-engine-q32 0.1.0 (registry checksum 81ace589...)
   .gitignore            /target
   README.md             house voice: encoding, invariant, identity, exactness policy, certified/measured/[design]
@@ -71,7 +94,7 @@ cargo +1.70.0 test                         -> 16 passed, 0 failed   (MSRV)
 cargo tree                                 -> bitplane-ternary v0.1.0
                                               [dev-dependencies]
                                               +- ternary-engine-q32 v0.1.0     (zero runtime deps)
-publish = false                            -> set
+publish = false                            -> set at spike time; 0.1.0 is now live on crates.io
 published crate's own suite (crates.io tarball, sha256 81ace589...)
                                              -> 31 passed, 0 failed  (logs/published-crate-suite.log)
 ```
@@ -324,3 +347,109 @@ b4a97d67cf12697a8d196b5a041d480716520e66dfd81f83c1e69a000af89f01  goldens/matvec
 3fcd789136b0918cd8bc26ce3e11a1e0db96e07affde2c560a3331f6bf9fa870  goldens/mlp.bin
 0eef948433ce6483451557ad90c8052a302bc3e228c1e393bd5a0875320e53c3  goldens/mlp.hex
 ```
+
+---
+
+## 9. 0.1.1 parity re-gate (2027-01-01)
+
+Date: 2027-01-01. Pre-registration frozen at 2027-01-01T01:36:57Z,
+sha256 `b3f7a55ecc07c74f73db5b99987001c100c08939f2ba88ab08bc5336d77a73a3`,
+before the first `cargo test` of this candidate. Kill text was not
+retuned.
+
+Live oracle: `ternary-engine-q32` 0.2.0, checksum
+`fbc5bcf4bdbf5a2fc52beae1a9d42c789215bb68d583ed9fb0f55dd5f13f8753`.
+Regression oracle: `ternary-engine-q32` 0.1.0, checksum
+`81ace589bce57af06686f1f50e36e07b267a3c55d19a3f306b0190f1025944ac`.
+Both are dev-dependencies. `cargo tree --locked` shows zero runtime
+dependencies.
+
+Before the run, the fetched 0.2.0 files `src/ternary.rs`, `src/q32.rs`,
+`src/delta_slot.rs`, `src/hash.rs`, and the three golden files were
+byte-identical to 0.1.0 [measured by file compare]. `src/lib.rs` differed
+only by the additive wire, ring, and pull modules. The run below is the
+authority for kernel-reaching bytes.
+
+### 9.1 Gate outputs
+
+```text
+cargo fmt --check                          -> clean
+cargo +1.101.0 clippy --all-targets -- -D warnings -> clean
+cargo test --locked                        -> 20 passed, 0 failed
+                                              (4 lib + 6 parity + 3 parity_010
+                                               + 6 props + 1 README doctest)
+cargo +1.70.0 test --locked                -> 20 passed, 0 failed
+#![forbid(unsafe_code)]                   -> in src/lib.rs
+#![no_std] + extern crate alloc            -> yes
+cargo tree --locked                        -> bitplane-ternary v0.1.1
+                                              [dev-dependencies]
+                                              +- ternary-engine-q32 v0.1.0
+                                              +- ternary-engine-q32 v0.2.0
+0.1.0 on crates.io                         -> live
+0.1.1                                      -> candidate; this lane does not publish
+```
+
+`cargo +1.70.0` read the version-3 lockfile with `--locked`. The lockfile
+was not moved aside. The repository ignores `**/Cargo.lock`, so the lock
+stays local. It pins `ternary-engine-q32` 0.1.0 checksum
+`81ace589bce57af06686f1f50e36e07b267a3c55d19a3f306b0190f1025944ac` and
+0.2.0 checksum
+`fbc5bcf4bdbf5a2fc52beae1a9d42c789215bb68d583ed9fb0f55dd5f13f8753`.
+
+### 9.2 Kill results
+
+| ID | Printed | Verdict |
+|---|---|---|
+| K1 | `0.2.0: 100000/100000`; kernel-reaching published tests `17/17`; published names accounted `35/35`; goldens bit-identical | held |
+| K2 | `0.1.0: 100000/100000`; delta-slot and matvec goldens bit-identical | held |
+
+ANY parity mismatch would have stopped the release. No mismatch was
+observed. 0.2.0's additive wire, ring, and pull surface did not change a
+kernel-reaching byte in this gate. The `mlp` golden remains dense Q8.24
+and not-applicable.
+
+The four additive 0.2.0 tests (`dropped_carry_term_changes_the_digest`,
+`limb_algorithm_matches_u128_definition_on_pinned_inputs`,
+`mutated_prime_changes_the_digest`,
+`seeded_sweep_matches_independent_definition`) are FNV negative controls.
+They do not enter the ternary kernel. The kernel-reaching set stayed the
+same 17 names.
+
+### 9.3 What this pass did not re-measure
+
+The 2026-12-30 throughput table in section 5 stays the measurement of
+record [measured, prior run]. This pass did not re-time the kernels.
+The honest negatives stay in the same font: branchless control
+0.54-0.57x, density identical to the published packing at 2 bits/trit,
+one-shot decode+matvec 0.62-1.08x. GPU legs stay `[design]`.
+
+Golden digests were re-hashed on 2027-01-01 and match section 8.
+
+The recorded gate output is `logs/regate-0.1.1.log`.
+
+### 9.4 Blast radius
+
+crates.io reverse dependencies of `bitplane-ternary`, fetched
+2027-01-01T01:40:08Z: **0/0**. No published crate depends on it.
+
+crates.io reverse dependencies of the oracle `ternary-engine-q32`:
+**2/2**, both `kind = dev`, requirement `^0.1.0`:
+`delta-slot-cross-hw` 0.1.0 and `bitplane-ternary` 0.1.0.
+
+Re-gate against the 0.1.1 candidate:
+
+- Scratch consumer requiring `bitplane-ternary = "0.1.1"`, patched with
+  `[patch.crates-io]` to this tree: ran, `cargo tree` resolved the path
+  candidate. **1/1**.
+- Scratch consumer requiring `bitplane-ternary = "0.1.0"`, same patch:
+  resolved `bitplane-ternary` 0.1.1 from the path and ran. **1/1**.
+- `delta-slot-cross-hw` does not depend on `bitplane-ternary`, so a
+  bitplane patch does not enter it. Its CPU suite, still on oracle
+  0.1.0, passed **15/15** (11 parity + 4 property). The CUDA
+  `gpu_harness` identity run was not repeated in this pass.
+
+The published `ternary-engine-q32` 0.2.0 crate's own suite passed
+**35/35** integration tests, plus **25/25** library unit tests. That
+suite is the authority for the 18 published names that never enter the
+ternary kernel.
+

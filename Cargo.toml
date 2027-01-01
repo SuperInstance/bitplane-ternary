@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.70"
 name = "bitplane-ternary"
-version = "0.1.0"
+version = "0.1.1"
 build = false
 publish = true
 autolib = false
@@ -21,7 +21,7 @@ autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "Dual-bitplane SWAR ternary kernels (pos/neg u64 planes) that are bit-identical to ternary-engine-q32 0.1.0. no_std + alloc, forbid(unsafe_code), zero runtime deps."
+description = "Dual-bitplane SWAR ternary kernels (pos/neg u64 planes) that are bit-identical to ternary-engine-q32 0.2.0, with the 0.1.0 parity kept as a regression fixture. no_std + alloc, forbid(unsafe_code), zero runtime deps."
 readme = "README.md"
 keywords = [
     "ternary",
@@ -49,13 +49,21 @@ name = "parity"
 path = "tests/parity.rs"
 
 [[test]]
+name = "parity_010"
+path = "tests/parity_010.rs"
+
+[[test]]
 name = "props"
 path = "tests/props.rs"
 
 [dependencies]
 
 [dev-dependencies.ternary-engine-q32]
-version = "0.1.0"
+version = "=0.2.0"
+
+[dev-dependencies.ternary-engine-q32-v010]
+version = "=0.1.0"
+package = "ternary-engine-q32"
 
 [profile.release]
 opt-level = 3

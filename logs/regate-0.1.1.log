@@ -1,0 +1,133 @@
+=== cargo fmt --check ===
+FMT_EXIT:0
+=== cargo +1.101.0 clippy --all-targets -- -D warnings ===
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+CLIPPY_EXIT:0
+=== cargo test --locked -- --nocapture ===
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/bitplane_ternary-54e7ddebd78b7589)
+
+running 4 tests
+test swar::tests::masked_dot_matches_the_documented_identity ... ok
+test encode::tests::strict_decode_reports_the_first_reserved_trit ... ok
+test swar::tests::the_exact_accumulator_refuses_to_wrap ... ok
+test encode::tests::swar_word_masks_match_the_naive_reading ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parity.rs (target/debug/deps/parity-7506f0e9dc32565d)
+
+running 6 tests
+test golden_delta_slot_file_is_bit_identical ... ok
+test golden_delta_slot_is_bit_identical ... ok
+test golden_matvec_file_is_bit_identical ... ok
+test reserved_code_semantics_are_pinned ... ok
+0.2.0 kernel-reaching published tests: 17/17
+0.2.0 published integration tests accounted: 35/35
+test published_31_test_data_coverage ... ok
+0.2.0: 100000/100000
+test random_differential_100k_pairs ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/parity_010.rs (target/debug/deps/parity_010-fec010ae84f91114)
+
+running 3 tests
+test v010_golden_matvec_file_is_bit_identical ... ok
+test v010_golden_delta_slot_is_bit_identical ... ok
+0.1.0: 100000/100000
+test v010_random_differential_100k_pairs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/props.rs (target/debug/deps/props-f04f7b96025de22c)
+
+running 6 tests
+disjointness invariant: 64000 mutations
+test disjointness_invariant_is_enforced ... ok
+accumulator mod 2^64 lemma: 208090 checks
+test accumulator_is_mod_2_64 ... ok
+reserved-code paths: 20000 cases
+test reserved_code_paths_agree_with_the_published_crate ... ok
+order independence: 600 cases, 4800 permutations
+test order_independence_of_the_accumulation ... ok
+packed round trip: 20000 cases
+test packed_round_trip_is_identity ... ok
+signed-popcount identity: 20000 cases
+test masked_dot_identity_holds ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests bitplane_ternary
+
+running 1 test
+test src/lib.rs - ReadmeDoctests (line 115) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+TEST_EXIT:0
+=== cargo +1.70.0 test --locked -- --nocapture ===
+    Finished test [optimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (target/debug/deps/bitplane_ternary-164a264947823532)
+
+running 4 tests
+test encode::tests::strict_decode_reports_the_first_reserved_trit ... ok
+test swar::tests::masked_dot_matches_the_documented_identity ... ok
+test swar::tests::the_exact_accumulator_refuses_to_wrap ... ok
+test encode::tests::swar_word_masks_match_the_naive_reading ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/parity.rs (target/debug/deps/parity-dcd2cb4bd972dc9f)
+
+running 6 tests
+test golden_delta_slot_file_is_bit_identical ... ok
+test golden_matvec_file_is_bit_identical ... ok
+test golden_delta_slot_is_bit_identical ... ok
+test reserved_code_semantics_are_pinned ... ok
+0.2.0 kernel-reaching published tests: 17/17
+0.2.0 published integration tests accounted: 35/35
+test published_31_test_data_coverage ... ok
+0.2.0: 100000/100000
+test random_differential_100k_pairs ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/parity_010.rs (target/debug/deps/parity_010-d1ab48ad10942f21)
+
+running 3 tests
+test v010_golden_delta_slot_is_bit_identical ... ok
+test v010_golden_matvec_file_is_bit_identical ... ok
+0.1.0: 100000/100000
+test v010_random_differential_100k_pairs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/props.rs (target/debug/deps/props-9078173538ab94e9)
+
+running 6 tests
+disjointness invariant: 64000 mutations
+test disjointness_invariant_is_enforced ... ok
+accumulator mod 2^64 lemma: 208090 checks
+test accumulator_is_mod_2_64 ... ok
+packed round trip: 20000 cases
+test packed_round_trip_is_identity ... ok
+order independence: 600 cases, 4800 permutations
+test order_independence_of_the_accumulation ... ok
+reserved-code paths: 20000 cases
+test reserved_code_paths_agree_with_the_published_crate ... ok
+signed-popcount identity: 20000 cases
+test masked_dot_identity_holds ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests bitplane_ternary
+
+running 1 test
+test src/lib.rs - ReadmeDoctests (line 115) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+
+MSRV_EXIT:0
+=== freeze ===
+b3f7a55ecc07c74f73db5b99987001c100c08939f2ba88ab08bc5336d77a73a3  PRE-REGISTRATION.md

@@ -1,8 +1,9 @@
 //! # bitplane-ternary
 //!
 //! A dual-bitplane SWAR ternary kernel that is **bit-identical** to the published
-//! `ternary-engine-q32` 0.1.0 matvec / projection reductions, on the same
+//! `ternary-engine-q32` 0.2.0 matvec / projection reductions, on the same
 //! `#![no_std]` + `#![forbid(unsafe_code)]` + zero-runtime-dependency terms.
+//! The 0.1.0 oracle stays as a regression fixture.
 //!
 //! ## What the representation is
 //!
@@ -87,3 +88,7 @@ pub use swar::{
     masked_dot, masked_nonzero, matvec_alpha_exact, matvec_exact, project_exact, AccumError,
     Projection,
 };
+
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;

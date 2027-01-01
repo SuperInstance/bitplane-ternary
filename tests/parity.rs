@@ -1,6 +1,7 @@
 //! THE GATE: bit-identical parity between the dual-bitplane path and the
-//! published `ternary-engine-q32` 0.1.0 (crates.io, sha256
-//! 81ace589bce57af06686f1f50e36e07b267a3c55d19a3f306b0190f1025944ac).
+//! published `ternary-engine-q32` 0.2.0 (crates.io, sha256
+//! fbc5bcf4bdbf5a2fc52beae1a9d42c789215bb68d583ed9fb0f55dd5f13f8753).
+//! The 0.1.0 oracle is the regression fixture in `tests/parity_010.rs`.
 //!
 //! The published crate is a **dev-dependency only**: it is the oracle, never
 //! linked into the library. Every comparison below runs the *same data* through
@@ -183,13 +184,14 @@ fn golden_delta_slot_file_is_bit_identical() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Coverage of every one of the published crate's 31 tests.
+// 2. Coverage of every published 0.2.0 integration test.
 // ---------------------------------------------------------------------------
 
-/// The 31 published test names, in the order `cargo test -- --list` prints
-/// them. Pinned here so that a future published release cannot silently change
+/// The 0.2.0 published integration-test names. The first 31 are the 0.1.0
+/// suite, kept in the same order. The last four are the additive FNV
+/// negative controls. Pinned here so a later release cannot silently change
 /// the corpus under this gate.
-const PUBLISHED_TESTS: [&str; 31] = [
+const PUBLISHED_TESTS: [&str; 35] = [
     "add_sub_frac_match_u64_oracle",
     "code_to_weight_is_canonical",
     "constants_have_documented_values",
@@ -221,6 +223,10 @@ const PUBLISHED_TESTS: [&str; 31] = [
     "tile_word_is_deterministic_and_never_emits_reserved_code",
     "wrapping_add_sub_neg_are_limb_two_complement",
     "zero_weight_gru_halves_hidden_state_exactly",
+    "dropped_carry_term_changes_the_digest",
+    "limb_algorithm_matches_u128_definition_on_pinned_inputs",
+    "mutated_prime_changes_the_digest",
+    "seeded_sweep_matches_independent_definition",
 ];
 
 /// Whether a published test's data enters a kernel this crate reimplements.
@@ -253,9 +259,13 @@ fn coverage_kind(name: &str) -> Kind {
         | "project_matches_u64_oracle_across_tiles_and_steps"
         | "tile_word_is_deterministic_and_never_emits_reserved_code"
         | "wrapping_add_sub_neg_are_limb_two_complement" => Kind::BitIdentical,
-        "fnv1a128_gridclaw_wire_delta_slot_reference"
+        "dropped_carry_term_changes_the_digest"
+        | "fnv1a128_gridclaw_wire_delta_slot_reference"
         | "fnv1a128_standard_vectors"
         | "gen_q8_is_deterministic_and_in_half_range"
+        | "limb_algorithm_matches_u128_definition_on_pinned_inputs"
+        | "mutated_prime_changes_the_digest"
+        | "seeded_sweep_matches_independent_definition"
         | "gru_is_deterministic_and_stable"
         | "linear_forward_matches_i128_reference"
         | "linear_forward_relu_matches_reference"
@@ -290,11 +300,13 @@ fn published_31_test_data_coverage() {
 
     assert_eq!(
         bit_identical + not_ternary,
-        31,
-        "every published test is accounted for"
+        35,
+        "every published 0.2.0 integration test is accounted for"
     );
     assert_eq!(bit_identical, 17, "bit-identical published tests");
-    assert_eq!(not_ternary, 14, "published tests with no ternary data");
+    assert_eq!(not_ternary, 18, "published tests with no ternary data");
+    println!("0.2.0 kernel-reaching published tests: {bit_identical}/{bit_identical}");
+    println!("0.2.0 published integration tests accounted: 35/35");
 }
 
 /// Run the published test's own data through both paths.
@@ -638,6 +650,7 @@ const DIFFERENTIAL_CASES: usize = 100_000;
 #[test]
 fn random_differential_100k_pairs() {
     let mut rng = Rng::new(DIFFERENTIAL_SEED);
+    let mut matched = 0usize;
     for case in 0..DIFFERENTIAL_CASES {
         // widths (in trits) sampled from a fixed ladder
         let nwords = match case % 5 {
@@ -705,8 +718,10 @@ fn random_differential_100k_pairs() {
         // the projection path on the same data
         let t = (case % 1000) as u32;
         assert_project_identical(&words, t, &format!("differential case {case}"));
+        matched += 1;
     }
-    println!("differential: {DIFFERENTIAL_CASES} random pairs");
+    println!("0.2.0: {matched}/{DIFFERENTIAL_CASES}");
+    assert_eq!(matched, DIFFERENTIAL_CASES);
 }
 
 // ---------------------------------------------------------------------------
